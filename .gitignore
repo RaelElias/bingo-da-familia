@@ -1,0 +1,11 @@
+# Dados da partida: nomes da família e senha do organizador
+dados/
+
+# Programa da Cloudflare, baixado pelo "INICIAR BINGO NA INTERNET.bat"
+cloudflared.exe
+cloudflared.tmp
+
+node_modules/
+*.log
+.env
+.claude/

@@ -1,0 +1,106 @@
+/* quadro dos 75 */
+.board { display: grid; gap: 5px; }
+.board-row { display: grid; grid-template-columns: 1.6em repeat(15, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.board b { font-family: Baloo, sans-serif; color: var(--destaque); text-align: center; }
+.board span { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border-radius: 50%; background: var(--veu); color: var(--apagado); font-size: .7rem; font-weight: 700; }
+.board span.out { background: var(--sorteado); color: var(--sorteado-texto); }
+.board span.last { background: var(--verde); color: #fff; outline: 3px solid var(--ouro); }
+
+/* telão */
+.stage main { max-width: none; padding: 20px 3vw; }
+.stage h1 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; }
+.stage .top p { font-size: clamp(1rem, 1.8vw, 1.7rem); }
+.stage-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: center; }
+.stage .bauble { --d: min(40vw, 27vh, 300px); }
+.stage .winners { font-size: 1.4rem; margin: 6px 0; }
+.stage #call { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 4vw; }
+.call-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+.stage .mini { grid-template-columns: repeat(5, 1.3vh); grid-auto-rows: 1.3vh; }
+.stage .board { font-size: clamp(1rem, 2.4vw, 2.4rem); gap: .6vh; margin-top: 1vh; }
+.stage .board-row { gap: .5vw; max-width: calc(68vh * 2); width: 100%; margin: 0 auto; }
+.stage .board span { font-size: clamp(.5rem, 2.2vh, 1.8rem); }
+.join-box { background: var(--creme); color: var(--tinta); border: 4px solid var(--ouro); border-radius: 24px; padding: 16px; }
+.join-box svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 10px auto; }
+.url { font-weight: 700; font-size: 1.3rem; overflow-wrap: anywhere; }
+/* com o QR do Wi-Fi são dois códigos: cada um menor, para caber na tela */
+.join-box.two svg { max-width: min(220px, 22vh); margin: 4px auto; }
+.join-box.two p { margin: 4px 0; }
+.wifi-text { font-size: 1.15rem; overflow-wrap: anywhere; }
+
+#qr { cursor: zoom-in; }
+#qr.zoom { position: fixed; inset: 0; z-index: 22; display: grid; place-items: center; background: #fff; cursor: zoom-out; }
+#qr.zoom svg { width: min(92vw, 92vh); max-width: none; max-height: none; margin: 0; }
+.paper-status { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 18px; margin-top: 8px; }
+.paper-status h2 { color: var(--destaque); }
+.paper-status p.near { font-weight: 700; color: var(--destaque); }
+.stage.checking .call-info { display: none; }
+
+/* em tela estreita o quadro quebra cada letra em duas linhas */
+@media (max-width: 600px) {
+  .board-row, .stage .board-row { grid-template-columns: 1.4em repeat(8, minmax(0, 1fr)); }
+  .board-row b { grid-row: span 2; }
+  .board span, .stage .board span { font-size: .75rem; }
+}
+/* celular baixinho: enxuga para a cartela ficar maior */
+@media (max-height: 620px) {
+  .play { gap: 4px; padding-top: 12px; }
+  .caller .bauble { --d: 54px; }
+  .previous, .previous span { min-height: 22px; height: 22px; }
+  .card-title { display: none; }
+  .actions .btn { min-height: 48px; }
+  .welcome h1 { margin: 4px 0 10px; }
+}
+/* celular deitado: informações de um lado, cartela do outro */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.playing main { max-width: none; }
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr auto; min-height: 320px; column-gap: 12px; }
+  .stage-card { grid-column: 2; grid-row: 1 / -1; }
+  .caller, .previous, .hint, .tabs, .card-title, .card-actions, .actions { grid-column: 1; }
+  .actions { grid-row: 7; }
+}
+
+@media (min-width: 900px) {
+  .stage-grid { grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); align-items: start; }
+  .stage #call { grid-column: 1; }
+  .stage #board { grid-column: 1; }
+  .join-box { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* telão de notebook: aperta para o quadro caber inteiro */
+@media (min-width: 900px) and (max-height: 850px) {
+  .stage main { padding-top: 14px; }
+  .stage .top { margin-bottom: 0; }
+  .stage-grid { gap: 8px; }
+  .stage .bauble { --d: min(22vw, 23vh); }
+  .stage .bauble .string { height: 6px; }
+  .stage .winners { margin: 4px 0; padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* tela do nome não precisa do espaço do botão fixo */
+body.naming main { padding-bottom: 12px; }
+
+/* ---------- sorteando ---------- */
+.rolling .ball { animation: shake .18s linear infinite alternate; }
+@keyframes shake { from { transform: rotate(-12deg) translateX(-4px); } to { transform: rotate(12deg) translateX(4px); } }
+
+.machine { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; padding: 3vh 3vw; background: radial-gradient(circle, var(--janela1), var(--janela2)); }
+.machine > p { font-family: var(--fonte-titulo); font-size: clamp(2rem, 8vmin, 6rem); color: var(--destaque); text-align: center; line-height: 1.1; }
+.globe { position: relative; width: min(70vh, 88vw); aspect-ratio: 1; flex: none; border-radius: 50%; overflow: hidden; border: 1.4vmin solid var(--ouro); background: radial-gradient(circle at 32% 26%, #ffffff55, #ffffff14 45%, #00000040); box-shadow: 0 2vh 6vh #000a; }
+.globe i { position: absolute; top: 0; left: 0; width: 13%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; box-shadow: inset -.6vmin -.8vmin 1.2vmin #0007; font-style: normal; will-change: transform; }
+.globe b { display: grid; place-items: center; width: 68%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: #2b1a16; font-family: Baloo, sans-serif; font-weight: 800; font-size: min(2.8vh, 3.5vw); }
+.result { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vmin; }
+.result .bauble { --d: min(55vh, 70vw); animation: arrive .5s cubic-bezier(.2, 1.6, .4, 1); }
+.result.many { max-width: min(96vw, 130vh); }
+.result.many .bauble { --d: min(17vw, 24vh); }
+@keyframes arrive { from { transform: scale(.1) rotate(-30deg); } }
+.machine:has(.result:empty) .result { display: none; }
+
+/* conferência da cartela vencedora */
+.check { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vw; }
+.check figure { width: min(44vh, 90vw); container-type: inline-size; }
+.check figcaption { font-weight: 700; font-size: 1.3rem; margin-bottom: 6px; color: var(--destaque); }
+.check .cell { font-size: 9cqw; }
+.check .letter { font-size: 7cqw; }
+.stage.checking .bauble, .stage.checking #call .soft, .stage.checking #call .winners { display: none; }

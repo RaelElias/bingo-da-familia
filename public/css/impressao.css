@@ -1,0 +1,22 @@
+/* ---------- cartelas de papel ---------- */
+#paper { margin-bottom: 14px; }
+body.print { background: #fff; color: #000; }
+body.print::before { display: none; }
+body.print main { max-width: 210mm; padding: 16px; }
+.print-bar { max-width: 360px; margin: 0 auto 16px; }
+.print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print article { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; height: 136mm; text-align: center; border-bottom: 1px dashed #999; }
+.print article h2 { font-family: var(--fonte-titulo); font-size: 8mm; color: #8e0b1d; }
+.print article p { font-size: 5mm; }
+.print article .tip { font-size: 4mm; }
+.print .card { width: 90mm; box-shadow: none; border-color: #b77f07; gap: 1.5mm; padding: 2mm; }
+.print .cell { font-size: 9mm; border-color: #999; }
+.print .letter { font-size: 7mm; }
+@page { size: A4; margin: 8mm; }
+@media print {
+  .print-bar { display: none; }
+  body.print { min-height: 0; }
+  body.print main { padding: 0; max-width: none; }
+  .print .sheet { break-after: page; }
+  .print .sheet:last-child { break-after: auto; }
+}

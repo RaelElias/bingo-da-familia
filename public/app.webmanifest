@@ -1,0 +1,9 @@
+{
+  "name": "Bingo de Natal",
+  "short_name": "Bingo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#7d0c22",
+  "theme_color": "#7d0c22",
+  "icons": [{ "src": "/icon.svg?v=__V__", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,85 @@
+@font-face { font-family: Hyper; src: url(/vendor/atkinson-hyperlegible-latin-400-normal.woff2?v=__V__) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Hyper; src: url(/vendor/atkinson-hyperlegible-latin-700-normal.woff2?v=__V__) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Baloo; src: url(/vendor/baloo-2-latin-700-normal.woff2?v=__V__) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Baloo; src: url(/vendor/baloo-2-latin-800-normal.woff2?v=__V__) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Natal; src: url(/vendor/mountains-of-christmas-latin-700-normal.woff2?v=__V__) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Cores por tema. O padrão é Natal escuro; os outros só trocam as variáveis. */
+:root {
+  --fundo: #7d0c22; --fundo-claro: #c4213a; --fundo-escuro: #4a0616; --marca: #7d0c22;
+  --verde-claro: #17a673; --verde: #0f8a5f; --verde-escuro: #085c3f;
+  --ouro: #ffc93c; --ouro-escuro: #b77f07;
+  --bola: #d51f35; --bola-escura: #8e0b1d;
+  --globo1: #7ff0bd; --globo2: #13a06d; --globo3: #06492f;
+  --janela1: #8f1029; --janela2: #62081a; --cortina: #2a020bdd;
+  --creme: #fff8ea; --tinta: #2b1a16;
+  --texto: #fff8ea; --suave: #ffdfe0; --destaque: #ffc93c; --apagado: #ffffffa6;
+  --painel: #0003; --veu: #ffffff1c; --borda: #ffffff66;
+  --sorteado: #fff8ea; --sorteado-texto: #2b1a16; --sel: #fff8ea; --sel-texto: #7d0c22;
+  --fonte-titulo: Natal, Georgia, serif;
+}
+:root[data-theme="anonovo"] {
+  --fundo: #0d1330; --fundo-claro: #25306b; --fundo-escuro: #05071a; --marca: #1b2458;
+  --verde-claro: #3f5bd9; --verde: #2f46b5; --verde-escuro: #1d2c78;
+  --ouro: #f2cd6b; --ouro-escuro: #a8842c;
+  --bola: #b8860b; --bola-escura: #6e4f00;
+  --globo1: #fff0b8; --globo2: #c99a2e; --globo3: #5f4408;
+  --janela1: #222c63; --janela2: #121842; --cortina: #03040fe0;
+  --suave: #c9d0f5; --destaque: #f2cd6b; --sel-texto: #1b2458;
+  --fonte-titulo: Baloo, system-ui, sans-serif;
+}
+:root[data-theme="junina"] {
+  --fundo: #17336b; --fundo-claro: #2c5aa8; --fundo-escuro: #0c1c40; --marca: #9a3412;
+  --verde-claro: #2f9e44; --verde: #23803a; --verde-escuro: #175c28;
+  --ouro: #ffcf33; --ouro-escuro: #b98a00;
+  --bola: #e8590c; --bola-escura: #9a3412;
+  --globo1: #ffc08a; --globo2: #e8590c; --globo3: #7c2d12;
+  --janela1: #234a8f; --janela2: #132c5e; --cortina: #07112add;
+  --suave: #d6e4ff; --destaque: #ffcf33; --sel-texto: #9a3412;
+  --fonte-titulo: Baloo, system-ui, sans-serif;
+}
+:root[data-theme="festa"] {
+  --fundo: #5b1a8b; --fundo-claro: #9c36b5; --fundo-escuro: #300a4d; --marca: #6a1b9a;
+  --verde-claro: #e64980; --verde: #c2255c; --verde-escuro: #8a1a42;
+  --ouro: #ffd43b; --ouro-escuro: #b8930a;
+  --bola: #d6336c; --bola-escura: #8a1a42;
+  --globo1: #b5f5ff; --globo2: #1098ad; --globo3: #0b525b;
+  --janela1: #7b2aa8; --janela2: #4a1272; --cortina: #1c042edd;
+  --suave: #f0d6ff; --destaque: #ffd43b; --sel-texto: #6a1b9a;
+  --fonte-titulo: Baloo, system-ui, sans-serif;
+}
+:root[data-theme="neutro"] {
+  --fundo: #1f2933; --fundo-claro: #35424f; --fundo-escuro: #11171d; --marca: #1f4e79;
+  --verde-claro: #2b7fc4; --verde: #1f6aa8; --verde-escuro: #154a76;
+  --ouro: #f4c152; --ouro-escuro: #a87f22;
+  --bola: #1f6aa8; --bola-escura: #123f66;
+  --globo1: #a9d6ff; --globo2: #2b7fc4; --globo3: #123f66;
+  --janela1: #2f3b47; --janela2: #1b242d; --cortina: #05080bdd;
+  --suave: #c5d0da; --destaque: #f4c152; --sel-texto: #1f4e79;
+  --fonte-titulo: Baloo, system-ui, sans-serif;
+}
+/* fundo claro: vale para qualquer tema, mantendo a cor de cada um */
+:root[data-mode="claro"][data-theme] {
+  --texto: #1f1a1c; --suave: #55494d; --destaque: var(--marca); --apagado: #00000080;
+  --creme: #ffffff; --painel: #ffffffb8; --veu: #00000010; --borda: #00000038;
+  --sorteado: var(--marca); --sorteado-texto: #fff; --sel: var(--marca); --sel-texto: #fff;
+  --cortina: #00000099;
+}
+:root[data-mode="claro"][data-theme="natal"] { --fundo: #f7e8e4; --fundo-claro: #fffaf7; --fundo-escuro: #efd5d0; --janela1: #fffaf7; --janela2: #f7e8e4; }
+:root[data-mode="claro"][data-theme="anonovo"] { --fundo: #eceefa; --fundo-claro: #fbfbff; --fundo-escuro: #d9def3; --janela1: #fbfbff; --janela2: #eceefa; }
+:root[data-mode="claro"][data-theme="junina"] { --fundo: #fdf0d5; --fundo-claro: #fffaf0; --fundo-escuro: #f7dfae; --janela1: #fffaf0; --janela2: #fdf0d5; }
+:root[data-mode="claro"][data-theme="festa"] { --fundo: #f6e9fb; --fundo-claro: #fdf8ff; --fundo-escuro: #ead2f4; --janela1: #fdf8ff; --janela2: #f6e9fb; }
+:root[data-mode="claro"][data-theme="neutro"] { --fundo: #edf1f5; --fundo-claro: #ffffff; --fundo-escuro: #dbe2e9; --janela1: #ffffff; --janela2: #edf1f5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+html.big { font-size: 20px; }
+body {
+  font-family: Hyper, system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--texto);
+  background: radial-gradient(130% 80% at 50% 0, var(--fundo-claro) 0, var(--fundo) 48%, var(--fundo-escuro) 100%) fixed, var(--fundo);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}

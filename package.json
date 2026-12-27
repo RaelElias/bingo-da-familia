@@ -1,0 +1,16 @@
+{
+  "name": "bingo-da-familia",
+  "version": "1.0.0",
+  "description": "Bingo para festas em família: celulares, telão e cartelas de papel. Sem dependências.",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js --abrir",
+    "start:internet": "node src/server.js --abrir --internet",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

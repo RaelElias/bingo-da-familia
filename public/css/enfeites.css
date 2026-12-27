@@ -1,0 +1,22 @@
+/* ---------- enfeites de cada tema ---------- */
+:root[data-theme]:not([data-theme="natal"]) .bauble .string, :root[data-theme]:not([data-theme="natal"]) .bauble .cap { visibility: hidden; }
+:root[data-theme="junina"] .snow, :root[data-theme="festa"] .snow, :root[data-theme="neutro"] .snow, :root[data-mode="claro"] .snow { display: none; }
+:root[data-theme="anonovo"] .snow::before, :root[data-theme="anonovo"] .snow::after { filter: sepia(1) saturate(6); animation-duration: 60s; }
+:root[data-theme="neutro"] body::before { display: none; }
+:root[data-theme="anonovo"] body::before {
+  background: radial-gradient(circle at 12px 6px, #f2cd6b 0 4px, #f2cd6b55 5px, transparent 7px), radial-gradient(circle at 36px 6px, #fff 0 2px, #fff5 3px, transparent 5px);
+  background-size: 48px 12px;
+}
+/* bandeirinhas */
+:root[data-theme="junina"] body::before {
+  height: 16px;
+  background: conic-gradient(from 150deg at 50% 100%, #e8590c 60deg, transparent 0) 0 0 / 96px 16px,
+    conic-gradient(from 150deg at 50% 100%, #ffcf33 60deg, transparent 0) 24px 0 / 96px 16px,
+    conic-gradient(from 150deg at 50% 100%, #2f9e44 60deg, transparent 0) 48px 0 / 96px 16px,
+    conic-gradient(from 150deg at 50% 100%, #e64980 60deg, transparent 0) 72px 0 / 96px 16px;
+}
+:root[data-mode="claro"] .secondary { border: 2px solid var(--borda); }
+:root[data-mode="claro"] .dock .btn:disabled { background: #b9aeb1; }
+.choice.mine, .choice.mine .choice-title em, .who.full, .a-won { color: #fff; }
+.a-won { color: var(--tinta); }
+.left.none { background: none; border: 1px dashed var(--borda); color: var(--suave); }

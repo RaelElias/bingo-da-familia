@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7d0c22">
+<title>Telão do Bingo de Natal</title>
+<link rel="icon" href="/icon.svg?v=__V__" type="image/svg+xml">
+<link rel="stylesheet" href="/css/temas.css?v=__V__">
+<link rel="stylesheet" href="/css/base.css?v=__V__">
+<link rel="stylesheet" href="/css/jogador.css?v=__V__">
+<link rel="stylesheet" href="/css/organizador.css?v=__V__">
+<link rel="stylesheet" href="/css/telao.css?v=__V__">
+<link rel="stylesheet" href="/css/impressao.css?v=__V__">
+<link rel="stylesheet" href="/css/enfeites.css?v=__V__">
+</head>
+<body class="stage">
+<div class="snow" aria-hidden="true"></div>
+<div id="offline" class="offline" role="status" hidden>Sem conexão. Tentando de novo…</div>
+<main id="app">
+  <header class="top"><h1 id="title">Bingo de Natal</h1><p id="info"></p></header>
+  <div class="stage-grid">
+    <section id="call"></section>
+    <section id="board"></section>
+    <aside id="join" class="join-box">
+      <h2>Para jogar no celular</h2>
+      <div id="wifi-box" hidden>
+        <p><strong>1. Entre no Wi-Fi:</strong> aponte a câmera para este código.</p>
+        <div id="wifi-qr"></div>
+        <p class="wifi-text">Rede: <strong id="wifi-ssid"></strong><span id="wifi-pass-line"><br>Senha: <strong id="wifi-pass"></strong></span></p>
+        <p><strong>2. Abra o jogo:</strong> aponte a câmera para este código.</p>
+      </div>
+      <p id="join-text">1. Entre no mesmo Wi-Fi.<br>2. Aponte a câmera para o código.</p>
+      <div id="qr"></div>
+      <p id="url" class="url"></p>
+    </aside>
+  </div>
+</main>
+<div id="machine" class="machine" hidden aria-live="polite">
+  <p id="machine-title"></p>
+  <div id="globe" class="globe"></div>
+  <div id="result" class="result"></div>
+</div>
+<div id="toast" class="toast" role="alert" hidden></div>
+<div id="layer"></div>
+<script src="/vendor/qrcode.js?v=__V__"></script>
+<script src="/js/common.js?v=__V__"></script>
+<script src="/js/telao.js?v=__V__"></script>
+</body>
+</html>
